@@ -1,0 +1,31 @@
+quarkus:
+  package:
+    jar:
+      enabled: true
+  http:
+    port: 8003
+    cors:
+      enabled: true
+      origins: "*"
+      methods: GET,POST,PUT,DELETE,OPTIONS
+      headers: accept,origin,authorization,content-type,x-requested-with
+  log:
+    console:
+      json: false
+  devservices:
+    enabled: false
+  kafka:
+    devservices:
+      enabled: false
+  datasource:
+    db-kind: postgresql
+    username: postgres
+    password: pgpass321
+    reactive:
+      url: vertx-reactive:postgresql://localhost:15432/db_votes
+  hibernate-orm:
+    log:
+      sql: true
+      format-sql: true
+    database:
+      generation: none

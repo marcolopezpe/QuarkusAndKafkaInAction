@@ -1,0 +1,35 @@
+quarkus:
+  package:
+    jar:
+      enabled: true
+  http:
+    port: 8002
+    cors:
+      enabled: true
+      origins: "*"
+      methods: GET,POST,PUT,DELETE,OPTIONS
+      headers: accept,origin,authorization,content-type,x-requested-with
+  log:
+    console:
+      json: false
+  devservices:
+    enabled: false
+  kafka:
+    devservices:
+      enabled: false
+
+kafka:
+  bootstrap:
+    servers: PLAINTEXT://localhost:19092
+
+mp:
+  messaging:
+    connector:
+      smallrye-kafka:
+        schema:
+            registry:
+                url: http://localhost:8081
+            auto-register: true
+    outgoing:
+      votes-emitter:
+        topic: votes-topic

@@ -1,0 +1,48 @@
+quarkus:
+  package:
+    jar:
+      enabled: true
+  http:
+    port: 8101
+  log:
+    console:
+      json: false
+  devservices:
+    enabled: false
+  kafka:
+    devservices:
+      enabled: false
+  datasource:
+    db-kind: postgresql
+    username: postgres
+    password: pgpass321
+    reactive:
+      url: vertx-reactive:postgresql://localhost:15432/db_votes
+  hibernate-orm:
+    log:
+      sql: true
+      format-sql: true
+    database:
+      generation: none
+
+kafka:
+  bootstrap:
+    servers: localhost:19092
+
+mp:
+  messaging:
+    connector:
+      smallrye-kafka:
+        schema:
+          registry:
+            url: http://localhost:8081
+          auto-register: true
+    incoming:
+      votes:
+        topic: votes-topic
+        auto:
+          offset:
+            reset: earliest
+        enable:
+          auto:
+            commit: false

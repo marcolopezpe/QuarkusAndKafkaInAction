@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Votación</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="container">
+
+    <!-- Paso 1 -->
+    <section id="step1" class="card active">
+        <h1>✅ Identificación del votante</h1>
+        <input type="text" id="dni" placeholder="Ingrese DNI">
+        <input type="email" id="email" placeholder="Ingrese correo electrónico">
+        <button onclick="goToVote()">Continuar ➜</button>
+    </section>
+
+    <!-- Paso 2 -->
+    <section id="step2" class="card">
+        <h1>✅ Seleccione su grupo</h1>
+        <p>DNI: <span id="dniPreview"></span></p>
+        <p>Email: <span id="emailPreview"></span></p>
+
+        <select id="optionId">
+            <option value="">Seleccione una opción</option>
+            <option value="GRP-002-1">Grupo 1</option>
+            <option value="GRP-002-2">Grupo 2</option>
+            <option value="GRP-002-3">Grupo 3</option>
+            <option value="GRP-002-4">Grupo 4</option>
+            <option value="GRP-002-5">Grupo 5</option>
+        </select>
+
+        <button onclick="submitVote()">Votar ✅</button>
+    </section>
+
+    <!-- Paso 3 -->
+    <section id="step3" class="card">
+        <h1>⏳ Procesando voto...</h1>
+        <div class="loader"></div>
+        <p>Estamos registrando su voto</p>
+    </section>
+
+    <!-- Paso 4 éxito -->
+    <section id="success" class="card">
+        <h1>✅ Voto registrado correctamente</h1>
+        <p>Su voto fue confirmado en el sistema.</p>
+        <p>Gracias por participar!</p>
+    </section>
+
+    <!-- Paso 5 error -->
+    <section id="error" class="card">
+        <h1>❌ Error en la votación</h1>
+        <p>No pudimos confirmar su voto en el tiempo esperado.</p>
+        <button onclick="resetFlow()">Intentar nuevamente</button>
+    </section>
+
+    <section id="alreadyVoted" class="card">
+        <h1>🗳️ Usted ya votó</h1>
+        <div style="font-size: 72px; margin: 20px 0;">✅</div>
+        <p>Ya se registró un voto asociado a su DNI y correo.</p>
+        <p>Gracias por participar en este proceso electoral.</p>
+        <button onclick="resetFlow()">Finalizar</button>
+    </section>
+
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

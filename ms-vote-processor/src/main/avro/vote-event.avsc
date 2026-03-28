@@ -1,0 +1,32 @@
+{
+  "namespace": "pe.marcolopez.apps.avro",
+  "type": "record",
+  "name": "VoteEvent",
+  "fields": [
+    {
+      "name": "voteId",
+      "type": ["null", "string"],
+      "default": null
+    },
+    {
+      "name": "voterId",
+      "type": ["null", "string"],
+      "default": null
+    },
+    {
+      "name": "pollId",
+      "type": ["null", "string"],
+      "default": null
+    },
+    {
+      "name": "optionId",
+      "type": ["null", "string"],
+      "default": null
+    },
+    {
+      "name": "votedAt",
+      "type": ["null", "string"],
+      "default": null
+    }
+  ]
+}
