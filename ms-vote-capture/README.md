@@ -73,3 +73,13 @@ Use Quarkus Messaging
 Easily start your REST Web Services
 
 [Related guide section...](https://quarkus.io/guides/getting-started-reactive#reactive-jax-rs-resources)
+
+
+### Docker build
+    docker build -f Dockerfile -t marcolopezpe/ms-vote-capture:1.0.0 .
+
+### Docker Run
+    docker run -d \
+        --name ms-vote-capture \
+        -p 8002:8002 \
+        marcolopezpe/ms-vote-capture:1.0.0

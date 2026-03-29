@@ -20,7 +20,7 @@ quarkus:
 
 kafka:
   bootstrap:
-    servers: PLAINTEXT://localhost:19092
+    servers: PLAINTEXT://192.168.0.208:19092
 
 mp:
   messaging:
@@ -28,7 +28,7 @@ mp:
       smallrye-kafka:
         schema:
             registry:
-                url: http://localhost:8081
+                url: http://192.168.0.208:8081
             auto-register: true
     outgoing:
       votes-emitter:

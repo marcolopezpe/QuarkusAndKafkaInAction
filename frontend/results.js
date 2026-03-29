@@ -1,4 +1,4 @@
-const RESULTS_API = "http://localhost:8003/api/results/votes/VOTACION-2026-1/totals";
+const RESULTS_API = "http://localhost:8000/api/results/votes/VOTACION-2026-1/totals";
 
 async function loadResults() {
     const response = await fetch(RESULTS_API);

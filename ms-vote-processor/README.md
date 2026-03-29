@@ -74,3 +74,12 @@ Use Quarkus Messaging
 Easily start your REST Web Services
 
 [Related guide section...](https://quarkus.io/guides/getting-started-reactive#reactive-jax-rs-resources)
+
+### Docker build
+    docker build -f Dockerfile -t marcolopezpe/ms-vote-processor:1.0.0 .
+
+### Docker Run
+    docker run -d \
+        --name ms-vote-processor \
+        -p 8004:8004 \
+        marcolopezpe/ms-vote-processor:1.0.0

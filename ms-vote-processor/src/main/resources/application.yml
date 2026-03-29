@@ -3,7 +3,7 @@ quarkus:
     jar:
       enabled: true
   http:
-    port: 8101
+    port: 8004
   log:
     console:
       json: false
@@ -17,7 +17,7 @@ quarkus:
     username: postgres
     password: pgpass321
     reactive:
-      url: vertx-reactive:postgresql://localhost:15432/db_votes
+      url: vertx-reactive:postgresql://192.168.0.208:15432/db_votes
   hibernate-orm:
     log:
       sql: true
@@ -27,7 +27,7 @@ quarkus:
 
 kafka:
   bootstrap:
-    servers: localhost:19092
+    servers: 192.168.0.208:19092
 
 mp:
   messaging:
@@ -35,7 +35,7 @@ mp:
       smallrye-kafka:
         schema:
           registry:
-            url: http://localhost:8081
+            url: http://192.168.0.208:8081
           auto-register: true
     incoming:
       votes:

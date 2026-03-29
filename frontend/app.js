@@ -1,6 +1,6 @@
 const POLL_ID = "VOTACION-2026-1";
 const VOTE_API = "http://localhost:8002/api/votes";
-const STATUS_API = "http://localhost:8003/api/results/votes";
+const STATUS_API = "http://localhost:8000/api/results/votes";
 
 let voterId = "";
 let email = "";
@@ -100,6 +100,7 @@ async function waitForConfirmation() {
                 if (result.status === "CONFIRMED") {
                     clearInterval(timer);
                     show("success");
+                    console.log("Voto confirmado:", result);
                     return;
                 }
             }

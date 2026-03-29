@@ -3,7 +3,7 @@ quarkus:
     jar:
       enabled: true
   http:
-    port: 8003
+    port: 8000
     cors:
       enabled: true
       origins: "*"
@@ -22,7 +22,7 @@ quarkus:
     username: postgres
     password: pgpass321
     reactive:
-      url: vertx-reactive:postgresql://localhost:15432/db_votes
+      url: vertx-reactive:postgresql://192.168.0.208:15432/db_votes
   hibernate-orm:
     log:
       sql: true
